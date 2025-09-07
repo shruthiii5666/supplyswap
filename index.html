@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupplySwap - Peer-to-Peer Inventory Exchange</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>SupplySwap</h1>
+                    <p>Reducing waste, connecting retailers</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="retailer-type" class="form-label">Retailer Type</label>
+                        <select id="retailer-type" class="form-control" required>
+                            <option value="">Select your business type</option>
+                            <option value="grocery">Grocery Store</option>
+                            <option value="pharmacy">Pharmacy</option>
+                            <option value="bakery">Bakery</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="business-name" class="form-label">Business Name</label>
+                        <input type="text" id="business-name" class="form-control" placeholder="Enter your business name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                </form>
+                <div class="login-footer">
+                    <p>New to SupplySwap? <a href="#" id="register-link">Create an account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>SupplySwap</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="marketplace">Marketplace</a>
+                <a href="#" class="nav-link" data-page="forecasting">AI Insights</a>
+                <a href="#" class="nav-link" data-page="inventory">My Inventory</a>
+                <a href="#" class="nav-link" data-page="transactions">Transactions</a>
+                <a href="#" class="nav-link" data-page="impact">Impact</a>
+                <a href="#" class="nav-link" data-page="network">Network</a>
+            </div>
+            <div class="nav-profile">
+                <div class="notification-bell">
+                    <span class="notification-count">3</span>
+                    🔔
+                </div>
+                <div class="profile-info">
+                    <span id="user-name">Green Valley Grocery</span>
+                    <button id="logout-btn" class="btn btn--secondary btn--sm">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Notification Panel -->
+        <div id="notification-panel" class="notification-panel hidden">
+            <h3>Recent Notifications</h3>
+            <div id="notifications-list" class="notifications-list"></div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page-content active">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening in your network.</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">📦</div>
+                        <div class="metric-content">
+                            <h3 id="available-items">23</h3>
+                            <p>Available Items Nearby</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🤝</div>
+                        <div class="metric-content">
+                            <h3 id="total-transactions">127</h3>
+                            <p>Total Transactions</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🌱</div>
+                        <div class="metric-content">
+                            <h3 id="waste-reduced">45.2kg</h3>
+                            <p>Waste Reduced</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⭐</div>
+                        <div class="metric-content">
+                            <h3 id="trust-score">4.8</h3>
+                            <p>Trust Score</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="dashboard-section">
+                    <h2>AI Recommendations</h2>
+                    <div id="ai-insights" class="insights-container"></div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <h2>Recent Activity</h2>
+                    <div id="recent-activity" class="activity-feed"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marketplace Page -->
+        <div id="marketplace-page" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Inventory Marketplace</h1>
+                    <p>Discover surplus inventory from retailers in your network</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="marketplace-filters">
+                    <div class="filter-group">
+                        <select id="category-filter" class="form-control">
+                            <option value="">All Categories</option>
+                            <option value="Fresh Produce">Fresh Produce</option>
+                            <option value="Health Products">Health Products</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Dairy">Dairy</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="freshness-filter" class="form-control">
+                            <option value="">All Freshness</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <input type="text" id="search-input" class="form-control" placeholder="Search products...">
+                    </div>
+                    <button class="btn btn--primary" id="search-btn">Search</button>
+                </div>
+
+                <!-- Inventory Grid -->
+                <div id="inventory-grid" class="inventory-grid"></div>
+            </div>
+        </div>
+
+        <!-- AI Forecasting Page -->
+        <div id="forecasting-page" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>AI Demand Forecasting</h1>
+                    <p>Data-driven insights for smarter inventory decisions</p>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <h3>Weekly Demand Trends</h3>
+                        <canvas id="demand-chart"></canvas>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <h3>Seasonal Patterns</h3>
+                        <canvas id="seasonal-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="recommendations-section">
+                    <h2>Smart Recommendations</h2>
+                    <div id="forecasting-recommendations" class="recommendations-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Inventory Page -->
+        <div id="inventory-page" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>My Inventory</h1>
+                    <button class="btn btn--primary" id="add-inventory-btn">Add New Item</button>
+                </div>
+
+                <!-- Current Inventory -->
+                <div class="inventory-section">
+                    <h2>Current Listings</h2>
+                    <div id="my-inventory-grid" class="inventory-grid"></div>
+                </div>
+
+                <!-- Add Inventory Modal -->
+                <div id="add-inventory-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add Surplus Inventory</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <form id="add-inventory-form">
+                            <div class="form-group">
+                                <label class="form-label">Product Name</label>
+                                <input type="text" name="productName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Category</label>
+                                <select name="category" class="form-control" required>
+                                    <option value="">Select category</option>
+                                    <option value="Fresh Produce">Fresh Produce</option>
+                                    <option value="Health Products">Health Products</option>
+                                    <option value="Bakery">Bakery</option>
+                                    <option value="Dairy">Dairy</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Quantity</label>
+                                <input type="number" name="quantity" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Original Price ($)</label>
+                                <input type="number" name="originalPrice" class="form-control" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Discount Price ($)</label>
+                                <input type="number" name="discountPrice" class="form-control" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="date" name="expiryDate" class="form-control" required>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn--secondary modal-close">Cancel</button>
+                                <button type="submit" class="btn btn--primary">Add Item</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Page -->
+        <div id="transactions-page" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Transaction History</h1>
+                    <p>Transparent and secure transaction records</p>
+                </div>
+
+                <div class="transactions-section">
+                    <div id="transactions-list" class="transactions-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Environmental Impact Page -->
+        <div id="impact-page" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Environmental Impact</h1>
+                    <p>Track your contribution to sustainability</p>
+                </div>
+
+                <!-- Impact Metrics -->
+                <div class="impact-metrics">
+                    <div class="impact-card">
+                        <div class="impact-icon">🗑️</div>
+                        <div class="impact-content">
+                            <h3>847.3kg</h3>
+                            <p>Total Waste Reduced</p>
+                        </div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon">🌍</div>
+                        <div class="impact-content">
+                            <h3>1,284.7kg</h3>
+                            <p>CO₂ Emissions Saved</p>
+                        </div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon">🏪</div>
+                        <div class="impact-content">
+                            <h3>89</h3>
+                            <p>Retailers Helped</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact Chart -->
+                <div class="chart-container" style="position: relative; height: 400px;">
+                    <h3>Monthly Environmental Progress</h3>
+                    <canvas id="impact-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Page -->
+        <div id="network-page" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Retailer Network</h1>
+                    <p>Connect with trusted retailers in your area</p>
+                </div>
+
+                <div id="network-grid" class="network-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
